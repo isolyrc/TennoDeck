@@ -444,3 +444,18 @@ label.todo { cursor: pointer; }
 .arrange .setting button { margin: 0 0 0 4px; }
 @media (max-width: 1100px) { .myrivens .riven-stats { min-width: 130px; column-gap: 6px; } }
 @media (max-width: 1100px) { .inv th, .inv td { padding-left: 5px; padding-right: 5px; } .inv th { white-space: normal; } }
+
+/* notes */
+.notes { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 14px; align-items: start; }
+.note-list { display: flex; flex-direction: column; gap: 4px; }
+.note-list input { width: 100%; margin-bottom: 4px; }
+button.note-item { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%; text-align: left; background: none; border-color: transparent; padding: 8px 12px; }
+button.note-item b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+button.note-item.on { background: var(--gold-soft); }
+button.note-item.on b { color: var(--gold); }
+.note-edit { display: flex; flex-direction: column; gap: 10px; }
+.note-edit .note-title { width: 100%; font-size: 16px; font-weight: 600; }
+.note-edit textarea { width: 100%; min-height: 240px; height: 46vh; resize: vertical; font: inherit; line-height: 1.6; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.note-edit textarea:focus { outline: none; border-color: var(--gold-dim); }
+@media (max-width: 1100px) { .notes { grid-template-columns: 200px minmax(0, 1fr); } }
+@media (max-width: 800px) { .notes { grid-template-columns: 1fr; } }

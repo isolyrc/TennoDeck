@@ -4,6 +4,7 @@ import Rivens from "./pages/Rivens";
 import Trade from "./pages/Trade";
 import Inventory from "./pages/Inventory";
 import Relics from "./pages/Relics";
+import Notes from "./pages/Notes";
 import Settings from "./pages/Settings";
 import Welcome from "./pages/Welcome";
 import { useWhisperAlerts } from "./lib/alerts";
@@ -24,6 +25,7 @@ const TABS: { id: string; label: string; icon: IconName; el: React.ReactNode }[]
   { id: "inventory", label: "Inventory", icon: "box", el: <Inventory /> },
   { id: "rivens", label: "Rivens", icon: "riven", el: <Rivens /> },
   { id: "relics", label: "Relics", icon: "relic", el: <Relics /> },
+  { id: "notes", label: "Notes", icon: "note", el: <Notes /> },
 ];
 
 export default function App() {

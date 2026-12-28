@@ -7,7 +7,7 @@ export interface UpdateState {
   status: "idle" | "checking" | "available" | "downloading" | "installing";
   latest: string | null; notes: string; percent: number; checkedAt: number | null; error: string | null;
 }
-const RELEASES = "https://github.com/Nihtmaere/TennoDeck/releases/latest";
+const RELEASES = "https://github.com/isolyrc/TennoDeck/releases/latest";
 
 /** null in a browser: only the desktop app can update itself. */
 export function useUpdate() {

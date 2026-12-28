@@ -7,6 +7,7 @@ const PATHS = {
   update: "M12 3v12M7 10l5 5 5-5M5 21h14",
   gear: "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M10.3 3h3.4l.5 2.6 1.9 1.1 2.5-.9 1.7 3-2 1.7v2.2l2 1.7-1.7 3-2.5-.9-1.9 1.1-.5 2.6h-3.4l-.5-2.6-1.9-1.1-2.5.9-1.7-3 2-1.7v-2.2l-2-1.7 1.7-3 2.5.9 1.9-1.1z",
   relic: "M8 3h8l3 5-7 13L5 8zM5 8h14M12 21 9 8l3-5 3 5z",
+  note: "M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h4",
 };
 export type IconName = keyof typeof PATHS;
 export default function Icon({ name }: { name: IconName }) {
