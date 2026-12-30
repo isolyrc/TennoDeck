@@ -120,6 +120,8 @@ function extractFromBuffer(buf, start) {
 const xpSum = (arr) => arr.reduce((n, e) => n + (Number(e?.XP) || 0), 0);
 
 const started = Date.now();
+const MAX_MS = 60e3; // give up by ourselves, so the game's handle is always closed
+let tooLong = false;
 let regions = 0, bytes = 0, hits = 0, windows = 0, firstWindowMs = null;
 const found = new Map(); // section -> [{ at, value }]
 const scalars = new Map(); // name -> [numbers]
@@ -205,7 +207,8 @@ try {
   const list = [];
   const mbi = {};
   let addr = 0n;
-  while (addr < MAX_ADDRESS) {
+  while (addr < MAX_ADDRESS && !tooLong) {
+    tooLong = Date.now() - started > MAX_MS;
     if (!VirtualQueryEx(hProc, addr, mbi, koffi.sizeof(MBI))) break;
     const base = BigInt(mbi.BaseAddress);
     const size = BigInt(mbi.RegionSize);
@@ -217,8 +220,10 @@ try {
   const SMALL = 1024n * 1024n;
   const order = [...list.filter((r) => r.size <= SMALL), ...list.filter((r) => r.size > SMALL)];
   for (const r of order) {
+    if (tooLong) break;
     regions++;
-    for (let off = 0n; off < r.size; off += BigInt(CHUNK - OVERLAP)) {
+    for (let off = 0n; off < r.size && !tooLong; off += BigInt(CHUNK - OVERLAP)) {
+      tooLong = Date.now() - started > MAX_MS;
       if (inWindow(r.base + off) && inWindow(r.base + off + BigInt(Math.min(CHUNK, Number(r.size - off))) - 1n)) continue;
       const len = Number(r.size - off < BigInt(CHUNK) ? r.size - off : BigInt(CHUNK));
       if (!read(r.base + off, chunk, len)) continue;
@@ -257,7 +262,8 @@ if (anchor) {
   text = JSON.stringify(inv);
 }
 
-parentPort.postMessage({
+if (tooLong) parentPort.postMessage({ type: "error", message: "Reading took too long and was stopped." });
+else parentPort.postMessage({
   type: "done",
   text,
   stats: { ms: Date.now() - started, regions, mb: Math.round(bytes / 1048576), hits, windows, firstWindowMs, candidates: xpCopies.length, sections: found.size },

@@ -314,12 +314,14 @@ async function readChunk() {
     }
     if (st.size === offset) return false;
     const len = Math.min(st.size - offset, 8e6);
-    const fh = await fs.open(EE_LOG);
     const buf = Buffer.alloc(len);
-    await fh.read(buf, 0, len, offset);
-    await fh.close();
-    offset += len;
-    const lines = (partial + buf.toString("utf8")).split(/\r?\n/);
+    // Read-only, and Node opens files so that others may still read, write, rename or delete them.
+    const fh = await fs.open(EE_LOG, "r");
+    let got = 0;
+    try { got = (await fh.read(buf, 0, len, offset)).bytesRead; } finally { await fh.close(); }
+    if (!got) return false;
+    offset += got;
+    const lines = (partial + buf.toString("utf8", 0, got)).split(/\r?\n/);
     partial = lines.pop() ?? "";
     for (const l of lines) handleLine(l, "file");
     return offset < st.size;

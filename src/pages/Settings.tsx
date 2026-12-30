@@ -5,6 +5,7 @@ import Switch from "../components/Switch";
 import ThemePicker from "../components/ThemePicker";
 import { VersionLine, type UpdateState } from "../components/Update";
 import CascadeSwitch from "../components/CascadeSwitch";
+import GameContact from "../components/GameContact";
 import { useInventory } from "../lib/inventory";
 import { local, useWfm } from "../lib/local";
 import { setStored, useStored } from "../lib/store";
@@ -55,6 +56,8 @@ export default function Settings({ update }: { update: UpdateState | null }) {
           {snap ? <SourceBody snap={snap} setSnap={setSnap} /> : <p className="muted">Loading…</p>}
         </section>
 
+        {snap?.memory && <GameContact m={snap.memory} />}
+
         {s && (s.loggedIn ? <StatusCard s={s} setS={setS} /> : <SignIn onDone={setS} />)}
         <AlertsCard s={s} />
 
@@ -77,10 +80,10 @@ export default function Settings({ update }: { update: UpdateState | null }) {
 
         <section className="card">
           <header className="card-head"><h3>About</h3></header>
-          <div className="row"><VersionLine u={update} /></div>
+          <VersionLine u={update} />
           <p>Made by <b>isolyrc</b>, with help from Claude by Anthropic.</p>
           <p className="muted small">
-            Tenno Deck reads the game's log for your name, whispers and trades, and your screen only for the reward and riven overlays. Your settings, inventory and history stay on this PC.
+            Tenno Deck reads the game's log for your name, whispers and trades, and your screen only for the reward and riven overlays. Your settings, inventory, notes and history stay on this PC.
             It gets world state from warframestat.us (or DE's public world state file when that is down) and browse.wf, prices and pictures from warframe.market, and updates from GitHub.
           </p>
           <p className="muted small">A fan-made app, not made or endorsed by Digital Extremes. Warframe is their trademark.</p>

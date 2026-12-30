@@ -60,7 +60,7 @@ export function VersionLine({ u }: { u: UpdateState | null }) {
   if (!u) return null;
   const check = () => { setAsked(true); local("POST", "/local/update/check").catch(() => {}); };
   return (
-    <div>
+    <div className="version">
       Version {u.version}
       {!u.latest && <button className="link small" disabled={u.status === "checking"} onClick={check}>{u.status === "checking" ? "Checking…" : "Check for updates"}</button>}
       {asked && u.status === "idle" && <div>{u.error ?? (u.latest ? "" : "You have the latest version.")}</div>}

@@ -389,7 +389,7 @@ label.todo { cursor: pointer; }
 .update-box { color: var(--text); width: min(520px, 90vw); }
 .update-box::backdrop { background: rgba(0,0,0,.6); }
 .update-box .notes { white-space: pre-wrap; max-height: 45vh; overflow: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
-.nav-foot button.link { display: block; margin: 2px 0 0; font-weight: 500; }
+.version button.link { display: block; margin: 2px 0 0; font-weight: 500; }
 
 /* Rivens: what to do with each */
 .riven-acts { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
