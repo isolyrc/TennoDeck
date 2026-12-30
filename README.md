@@ -15,6 +15,7 @@ Needs 64-bit Windows 10 or 11. The app isn't code-signed, so Windows may show "W
 
 ## What it does
 
+- **What now?:** the best relic you own for the fissures open right now, sets one more part would finish, complete sets to sell towards your platinum goal, and what's about to run out.
 - **World State:** cycles, fissures, bounties, arbitration, Baro, Archon Hunt, Steel Path and more, with live timers. Hide or reorder any section, tick off a weekly checklist, and get told when a Steel Path Void Cascade starts.
 - **Market:** sign in to warframe.market to list items, edit orders and have them updated after you trade in game. Look up prices, track things you bought to resell, and follow a platinum goal.
 - **Inventory:** what your parts, mods and arcanes sell for, what's safe to sell, which sets are almost complete, and which mods turn Endo into the most platinum.

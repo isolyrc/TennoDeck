@@ -64,6 +64,19 @@ let setsP: Promise<PrimeSet[]> | null = null;
 export const getNames = () => (namesP ??= getJSON<Record<string, string>>("/data/names.json"));
 export const getPrimeSets = () => (setsP ??= getJSON<PrimeSet[]>("/data/primeSets.json"));
 
+export interface Masterable { u: string; k: "frame" | "weapon"; cap: number }
+let masterP: Promise<Masterable[]> | null = null;
+export const getMasterables = () => (masterP ??= getJSON<Masterable[]>("/data/masterables.json").catch((e) => { masterP = null; throw e; }));
+const xpNeeded = (m: Masterable) => (m.k === "frame" ? 1000 : 500) * m.cap * m.cap;
+/** Everything you've mastered or already own built, so its parts aren't needed any more. */
+export function masteredSet(snap: Snapshot | null, all: Masterable[] = []) {
+  const xp = new Map(snap?.data?.xp ?? []);
+  const set = new Set<string>();
+  for (const m of all) if ((xp.get(m.u) ?? 0) >= xpNeeded(m)) set.add(m.u);
+  for (const [u] of snap?.data?.equipment ?? []) set.add(u);
+  return set;
+}
+
 /** Live inventory snapshot (updates when AlecaFrame's cache is re-imported). */
 export function useInventory() {
   const [snap, setSnap] = useState<Snapshot | null>(null);

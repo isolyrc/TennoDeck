@@ -459,3 +459,11 @@ button.note-item.on b { color: var(--gold); }
 .note-edit textarea:focus { outline: none; border-color: var(--gold-dim); }
 @media (max-width: 1100px) { .notes { grid-template-columns: 200px minmax(0, 1fr); } }
 @media (max-width: 800px) { .notes { grid-template-columns: 1fr; } }
+
+/* What should I do now? */
+.top-pick { border-color: var(--gold-dim); }
+.top-pick .big { font-size: 22px; margin: 2px 0 6px; }
+.top-pick ul { margin: 10px 0 0; padding-left: 18px; }
+.where .tag { margin-left: 4px; }
+.now-grid { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); align-items: start; }
+.now-grid .list { gap: 10px; }

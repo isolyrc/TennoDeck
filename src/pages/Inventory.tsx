@@ -7,7 +7,7 @@ import NearSets from "../components/NearSets";
 import { ducatAdvice, ducatsPerPlat, type DucatAdvice } from "../lib/advisor";
 import { local, useWfm } from "../lib/local";
 import {
-  buildEntries, cachedPrice, CATEGORIES, getNames, getPrimeSets, loadPrices, useInventory,
+  buildEntries, cachedPrice, CATEGORIES, getMasterables, getNames, getPrimeSets, loadPrices, masteredSet, useInventory,
   type Category, type Entry,
 } from "../lib/inventory";
 import { getItems } from "../lib/market";
@@ -15,15 +15,12 @@ import { openOrders, openPrices } from "../lib/orders";
 import { useFloor } from "../lib/plat";
 import { setRows } from "../lib/sets";
 import { useStored } from "../lib/store";
-import { about, getJSON, MARKET_ASSETS, titleCase, useAsync } from "../lib/util";
+import { about, MARKET_ASSETS, titleCase, useAsync } from "../lib/util";
 
-interface Masterable { u: string; k: "frame" | "weapon"; cap: number }
 // Rivens have their own page.
 type Tab = Exclude<Category, "Rivens"> | "Full sets";
 const TABS: Tab[] = [...CATEGORIES.filter((c) => c !== "Rivens"), "Full sets"];
 type Sort = "name" | "count" | "ducats" | "price" | "value" | "dp";
-
-const xpNeeded = (m: Masterable) => (m.k === "frame" ? 1000 : 500) * m.cap * m.cap;
 
 /** Your warframe.market sell order, as the Market page sees it. */
 interface SellOrder { id: string; type: "sell" | "buy"; platinum: number; quantity: number; visible: boolean; itemId: string; rank?: number; subtype?: string }
@@ -43,7 +40,7 @@ export default function Inventory() {
   const items = useAsync(getItems, []);
   const names = useAsync(getNames, []);
   const sets = useAsync(getPrimeSets, []);
-  const masterables = useAsync(() => getJSON<Masterable[]>("/data/masterables.json"), []);
+  const masterables = useAsync(getMasterables, []);
   const [savedTab, setTab] = useStored<Tab>("invTab", "Prime parts");
   const tab = TABS.includes(savedTab) ? savedTab : "Prime parts";
   const [q, setQ] = useState("");
@@ -65,13 +62,7 @@ export default function Inventory() {
   );
 
   // Mastery and ownership, for "safe to sell".
-  const mastered = useMemo(() => {
-    const xp = new Map(snap?.data?.xp ?? []);
-    const set = new Set<string>();
-    for (const m of masterables.data ?? []) if ((xp.get(m.u) ?? 0) >= xpNeeded(m)) set.add(m.u);
-    for (const [u] of snap?.data?.equipment ?? []) set.add(u); // owned built = no part needed
-    return set;
-  }, [snap, masterables.data]);
+  const mastered = useMemo(() => masteredSet(snap, masterables.data), [snap, masterables.data]);
 
   const counts = useMemo(() => {
     const c: Partial<Record<Tab, number>> = {};

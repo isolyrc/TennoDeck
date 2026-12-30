@@ -1,5 +1,6 @@
 // Line icons for the side menu.
 const PATHS = {
+  now: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M15.5 8.5l-2 5-5 2 2-5z",
   globe: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18",
   market: "M4 8h15l-4-4M20 16H5l4 4",
   box: "M12 3 4 7v10l8 4 8-4V7zM4 7l8 4 8-4M12 11v10",

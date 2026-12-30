@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Now from "./pages/Now";
 import WorldState from "./pages/WorldState";
 import Rivens from "./pages/Rivens";
 import Trade from "./pages/Trade";
@@ -20,6 +21,7 @@ import { getJSON, useAsync } from "./lib/util";
 import { getRivenAttributes, getRivenWeapons } from "./lib/market";
 
 const TABS: { id: string; label: string; icon: IconName; el: React.ReactNode }[] = [
+  { id: "now", label: "What now?", icon: "now", el: <Now /> },
   { id: "world", label: "World State", icon: "globe", el: <WorldState /> },
   { id: "trade", label: "Market", icon: "market", el: <Trade /> },
   { id: "inventory", label: "Inventory", icon: "box", el: <Inventory /> },
@@ -58,7 +60,7 @@ export default function App() {
 
   const fresh = watches.reduce((n, w) => n + w.fresh.length, 0);
   const settings = tab === "settings";
-  const current = TABS.find((t) => t.id === (tab === "prices" ? "trade" : tab)) ?? TABS[0];
+  const current = TABS.find((t) => t.id === (tab === "prices" ? "trade" : tab)) ?? TABS[1];
   if (!ready) return null; // a moment, while your settings load
   if (welcome === "pending" || (!welcome && isFirstStart())) return <Welcome />;
 
